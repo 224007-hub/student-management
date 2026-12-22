@@ -48,9 +48,13 @@ function App() {
   }
 
   async function deleteStudent(id) {
-    await fetch(`/api/students?id=${id}`, {
+    const response = await fetch(`/api/students?id=${id}`, {
       method: "DELETE"
     });
+    if (!response.ok) {
+      alert("Could not delete student");
+      return;
+    }
     if (id === editingId) resetForm();
     await loadStudents();
   }
